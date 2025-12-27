@@ -1,0 +1,5 @@
+SrNo  Token                    Token Category                Line No   
+=======================================================================
+1     stone                    DataType                      1         
+2     @lm                      Identifier                    1         
+3     ~                        Terminator                    1         

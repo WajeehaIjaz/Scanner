@@ -1,0 +1,117 @@
+
+
+User gives input in a file.
+Scanner take input and gives 
+Output int table form  in another file. 
+
+DataTypes: 
+Array -> cluster
+bool -> dual
+char -> blink
+int -> stone
+string -> phrase
+float -> flux
+
+Identifier:
+@([A-Za-z][A-Za-z0-9]*)
+Must start with @ followed by letters,digits
+shoud not contain spaces or special symbols(except @ for start) 
+case sensitive
+Cannot be keywords
+
+Keywords:
+ignite       // start block
+halt         // end block
+fork         // conditional start
+bind         // else-if
+drop         // else
+cycle        // loop start
+aslong       // loop condition
+mold         // function declaration
+yieldto      // return
+signal       // print/log
+pick         // read input
+
+Terminator is ~
+
+EXAMPLE CODE
+mold @addNumbers(stone @a, stone @b) ignite
+    flux @result ~
+    @result = @a + @b ~
+    yieldto @result ~
+halt
+
+mold @isEven(stone @n) ignite
+    dual @result ~
+    fork (@n % 2 == 0) ignite
+        @result = true ~
+    halt
+    drop ignite
+        @result = false ~
+    halt
+    yieldto @result ~
+halt
+
+ignite ~
+
+    phrase @name ~
+    stone @age ~
+    flux @height ~
+    dual @isAdult ~
+    blink @grade = 'A' ~
+
+    signal "Enter your name: " ~
+    pick @name ~
+
+    signal "Enter your age: " ~
+    pick @age ~
+
+    signal "Enter your height in meters: " ~
+    pick @height ~
+
+    fork (@age >= 18) ignite
+        @isAdult = true ~
+        signal "You are an adult." ~
+    halt
+    bind (@age > 12) ignite
+        @isAdult = false ~
+        signal "You are a teenager." ~
+    halt
+    drop ignite
+        @isAdult = false ~
+        signal "You are a child." ~
+    halt
+
+    cluster @numbers = [3, 7, 11, 20] ~
+
+    cycle (stone @i = 0) aslong (@i < 4) ignite
+        signal @numbers[@i] ~
+        @i = @i + 1 ~
+    halt
+
+    flux @total = @addNumbers(5, 8) ~
+    signal "Sum of 5 + 8:" ~
+    signal @total ~
+
+    stone @n ~
+    signal "Enter a number to check even/odd: " ~
+    pick @n ~
+
+    dual @even = @isEven(@n) ~
+    fork (@even) ignite
+        signal "The number is even." ~
+    halt
+    drop ignite
+        signal "The number is odd." ~
+    halt
+
+halt ~
+
+
+
+
+
+4-5 pages documentation about what are our variables and what are our data types, reserved words and which symbol you are using for a 'terminator' and like that explanation. 
+
+
+C++ Code for writing the compiler's first phase (lexical analyzing)
